@@ -1,0 +1,188 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-scale: 1;
+  color-scheme: light;
+}
+
+html {
+  font-size: calc(16px * var(--font-scale));
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  @apply bg-ink-50 text-ink-900 antialiased;
+  font-family: "Segoe UI", Inter, system-ui, -apple-system, sans-serif;
+}
+
+:focus-visible {
+  @apply outline-none ring-2 ring-brand ring-offset-2 ring-offset-white;
+}
+
+/* =========================================================
+   MODO ALTO CONTRASTE
+   Disparado pela classe .high-contrast no <html>.
+   Cobre superficies, gradientes, textos, bordas e foco para
+   atender o requisito WCAG 1.4.6 (contraste avancado).
+   ========================================================= */
+html.high-contrast {
+  color-scheme: dark;
+}
+
+html.high-contrast body {
+  background-color: #000 !important;
+  color: #fff !important;
+}
+
+/* Mata todos os gradientes e aplica cor solida — sem isso o
+   elemento fica transparente sobre o body preto. */
+html.high-contrast [class*="bg-gradient"] {
+  background-image: none !important;
+  background-color: #000 !important;
+  color: #fff !important;
+}
+
+/* Superficies claras -> preto com texto branco. */
+html.high-contrast .bg-white,
+html.high-contrast .bg-ink-50,
+html.high-contrast .bg-ink-100,
+html.high-contrast .bg-brand-light,
+html.high-contrast .bg-accent-light,
+html.high-contrast .bg-success-light,
+html.high-contrast .bg-warning-light,
+html.high-contrast .bg-danger-light,
+html.high-contrast .bg-ink-900 {
+  background-color: #000 !important;
+  color: #fff !important;
+}
+
+/* Tons de texto escuros -> branco. */
+html.high-contrast .text-ink-500,
+html.high-contrast .text-ink-600,
+html.high-contrast .text-ink-700,
+html.high-contrast .text-ink-800,
+html.high-contrast .text-ink-900,
+html.high-contrast .text-brand-dark,
+html.high-contrast .text-accent-dark,
+html.high-contrast .text-success-dark,
+html.high-contrast strong {
+  color: #fff !important;
+}
+
+/* Cores de marca em texto -> amarelo de alta visibilidade. */
+html.high-contrast .text-brand,
+html.high-contrast a {
+  color: #ffd400 !important;
+}
+
+/* Botoes/cabecalhos com fundo de marca -> amarelo com texto preto. */
+html.high-contrast .bg-brand,
+html.high-contrast .bg-brand-dark,
+html.high-contrast .bg-accent,
+html.high-contrast .bg-accent-dark,
+html.high-contrast .bg-success {
+  background-color: #ffd400 !important;
+  color: #000 !important;
+}
+html.high-contrast .bg-brand *,
+html.high-contrast .bg-brand-dark *,
+html.high-contrast .bg-accent *,
+html.high-contrast .bg-accent-dark *,
+html.high-contrast .bg-success * {
+  color: #000 !important;
+}
+
+/* Bordas -> brancas para contraste maximo. */
+html.high-contrast [class*="border-"],
+html.high-contrast .border {
+  border-color: #fff !important;
+}
+
+/* Campos de formulario. */
+html.high-contrast input,
+html.high-contrast select,
+html.high-contrast textarea {
+  background-color: #000 !important;
+  color: #fff !important;
+  border: 2px solid #fff !important;
+}
+html.high-contrast input::placeholder {
+  color: #bbb !important;
+}
+
+/* Foco visivel mais agressivo. */
+html.high-contrast :focus-visible {
+  outline: 3px solid #ffd400 !important;
+  outline-offset: 2px;
+}
+
+/* Sombras nao tem efeito util em fundo preto — removemos. */
+html.high-contrast .shadow-soft,
+html.high-contrast .shadow-sm {
+  box-shadow: none !important;
+}
+
+/* =========================================================
+   HOVER em HC
+   Tailwind gera hover:bg-* como regras separadas que
+   sobrescrevem as nossas. Sem interceptar isso, ao passar o
+   cursor o elemento volta para a cor original (cinza claro),
+   quebrando o esquema preto/branco. Aqui forcamos hover -> branco
+   solido com texto preto, que e o oposto do estado normal e
+   da feedback visual claro.
+   ========================================================= */
+html.high-contrast [class*="hover:bg-"]:hover,
+html.high-contrast a:hover,
+html.high-contrast button:hover {
+  background-color: #fff !important;
+  color: #000 !important;
+}
+html.high-contrast [class*="hover:bg-"]:hover *,
+html.high-contrast a:hover *,
+html.high-contrast button:hover * {
+  color: #000 !important;
+}
+
+/* Hover apenas em texto (sem mudanca de bg) -> destaca em amarelo. */
+html.high-contrast [class*="hover:text-"]:not([class*="hover:bg-"]):hover {
+  color: #ffd400 !important;
+  background-color: transparent !important;
+}
+
+/* Hover em borda -> branco grosso. */
+html.high-contrast [class*="hover:border-"]:hover {
+  border-color: #ffd400 !important;
+}
+
+/* =========================================================
+   Skip link acessivel
+   ========================================================= */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+}
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  @apply bg-brand text-white px-4 py-2 rounded-md shadow-soft;
+}
+
+/* =========================================================
+   Reduzir movimento (prefers-reduced-motion)
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
